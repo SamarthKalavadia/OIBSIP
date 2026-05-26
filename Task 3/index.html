@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daily Tasks</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="rail" aria-label="Task overview">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 12.5 10.2 16 17.5 8"></path>
+            </svg>
+          </span>
+          <div>
+            <p>FlowList</p>
+            <span>Daily task desk</span>
+          </div>
+        </div>
+
+        <section class="focus-panel" aria-labelledby="focus-title">
+          <p class="panel-kicker">Today</p>
+          <h1 id="focus-title">Make the day visible.</h1>
+          <p class="date-line" id="dateLine"></p>
+          <div class="progress-card">
+            <div class="progress-ring" id="progressRing" aria-label="Completion progress">
+              <span id="progressValue">0%</span>
+            </div>
+            <div>
+              <strong id="progressLabel">No tasks yet</strong>
+              <span id="progressHint">Add your first task to start the day.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="mini-stats" aria-label="Task totals">
+          <div>
+            <span id="totalCount">0</span>
+            <p>Total</p>
+          </div>
+          <div>
+            <span id="pendingCount">0</span>
+            <p>Pending</p>
+          </div>
+          <div>
+            <span id="completedCount">0</span>
+            <p>Done</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Task manager</p>
+            <h2 id="workspace-title">Daily Tasks</h2>
+          </div>
+          <button class="ghost-button" id="clearCompleted" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4h8v2"></path>
+              <path d="M6 6l1 15h10l1-15"></path>
+            </svg>
+            Clear Done
+          </button>
+        </header>
+
+        <form class="task-form" id="taskForm" autocomplete="off">
+          <div class="input-shell">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <label class="sr-only" for="taskInput">Add a daily task</label>
+            <input id="taskInput" name="task" type="text" maxlength="120" placeholder="Add a task for today" required>
+          </div>
+
+          <label class="select-shell" for="priorityInput">
+            <span class="sr-only">Priority</span>
+            <select id="priorityInput" name="priority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+
+          <label class="date-shell" for="dueInput">
+            <span class="sr-only">Due date</span>
+            <input id="dueInput" name="due" type="date">
+          </label>
+
+          <button class="primary-button" type="submit">Add Task</button>
+        </form>
+
+        <section class="toolbar" aria-label="Task tools">
+          <div class="search-shell">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <label class="sr-only" for="searchInput">Search tasks</label>
+            <input id="searchInput" type="search" placeholder="Search tasks">
+          </div>
+
+          <div class="segmented-control" role="group" aria-label="Visible task status">
+            <button type="button" class="segment is-active" data-filter="all">All</button>
+            <button type="button" class="segment" data-filter="pending">Pending</button>
+            <button type="button" class="segment" data-filter="completed">Completed</button>
+          </div>
+        </section>
+
+        <section class="task-board" aria-live="polite">
+          <section class="task-column" data-column="pending" aria-labelledby="pending-title">
+            <div class="column-heading">
+              <div>
+                <span class="status-dot is-pending"></span>
+                <h3 id="pending-title">Pending Tasks</h3>
+              </div>
+              <span id="pendingBadge">0</span>
+            </div>
+            <ul class="task-list" id="pendingList"></ul>
+            <div class="empty-state" id="pendingEmpty">
+              <svg aria-hidden="true" viewBox="0 0 96 96">
+                <rect x="23" y="18" width="50" height="60" rx="10"></rect>
+                <path d="M35 38h26M35 52h16M35 66h22"></path>
+              </svg>
+              <p>No pending tasks match this view.</p>
+            </div>
+          </section>
+
+          <section class="task-column" data-column="completed" aria-labelledby="completed-title">
+            <div class="column-heading">
+              <div>
+                <span class="status-dot is-complete"></span>
+                <h3 id="completed-title">Completed Tasks</h3>
+              </div>
+              <span id="completedBadge">0</span>
+            </div>
+            <ul class="task-list" id="completedList"></ul>
+            <div class="empty-state" id="completedEmpty">
+              <svg aria-hidden="true" viewBox="0 0 96 96">
+                <circle cx="48" cy="48" r="29"></circle>
+                <path d="M34 49.5 43 59l20-23"></path>
+              </svg>
+              <p>No completed tasks match this view.</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <li class="task-card">
+        <label class="check-wrap">
+          <input class="task-check" type="checkbox">
+          <span class="custom-check" aria-hidden="true"></span>
+        </label>
+        <div class="task-content">
+          <div class="title-row">
+            <p class="task-title"></p>
+            <span class="priority-pill"></span>
+          </div>
+          <div class="task-meta"></div>
+        </div>
+        <div class="task-actions">
+          <button class="icon-button edit-task" type="button" aria-label="Edit task" title="Edit task">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </button>
+          <button class="icon-button delete-task" type="button" aria-label="Delete task" title="Delete task">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4h8v2"></path>
+              <path d="M6 6l1 15h10l1-15"></path>
+            </svg>
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <dialog class="edit-dialog" id="editDialog">
+      <form method="dialog" class="edit-panel" id="editForm">
+        <div>
+          <p class="panel-kicker">Update</p>
+          <h2>Edit Task</h2>
+        </div>
+        <label class="sr-only" for="editInput">Task name</label>
+        <input id="editInput" type="text" maxlength="120" required>
+        <div class="edit-grid">
+          <label for="editPriorityInput">
+            Priority
+            <select id="editPriorityInput">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <label for="editDueInput">
+            Due date
+            <input id="editDueInput" type="date">
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-button" value="cancel" type="button" id="cancelEdit">Cancel</button>
+          <button class="primary-button" value="save" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

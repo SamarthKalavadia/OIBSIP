@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MS Dhoni — Captain Cool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #00205b;
+      --bg-card:  #002a78;
+      --bg-dark:  #001540;
+      --orange:   #FF6B00;
+      --gold:     #FFB800;
+      --white:    #ffffff;
+      --white70:  rgba(255,255,255,0.70);
+      --white40:  rgba(255,255,255,0.40);
+      --border:   rgba(255,107,0,0.25);
+      --radius:   20px;
+      --T:        0.35s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+    /* PROGRESS */
+    #progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--orange),var(--gold)); z-index:9999; transition:width .1s linear; }
+
+    /* ══ HERO ══ */
+    .hero { position:relative; min-height:100vh; background:var(--bg-dark); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .hero::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(-50deg,transparent 0 50px,rgba(255,107,0,0.03) 50px 52px); pointer-events:none; }
+    .hero-glow { position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(255,107,0,0.15) 0%,transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); animation:glowPulse 5s ease-in-out infinite alternate; pointer-events:none; }
+    @keyframes glowPulse { from{opacity:.6;transform:translate(-50%,-50%) scale(.9)} to{opacity:1;transform:translate(-50%,-50%) scale(1.1)} }
+
+    .hero-inner { position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; max-width:1100px; width:100%; padding:100px 40px 80px; }
+
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,107,0,0.15); border:1px solid var(--border); border-radius:100px; padding:6px 18px; font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--orange); width:fit-content; margin-bottom:24px; opacity:0; animation:fadeUp .7s ease forwards .2s; }
+    .hero-name { font-size:clamp(48px,7vw,88px); font-weight:800; line-height:1.0; letter-spacing:-2px; color:var(--white); opacity:0; animation:fadeUp .8s ease forwards .4s; }
+    .hero-name span { color:var(--orange); display:block; }
+    .hero-tagline { font-size:13px; font-weight:500; letter-spacing:5px; text-transform:uppercase; color:var(--white40); margin-top:20px; opacity:0; animation:fadeUp .8s ease forwards .6s; }
+    .hero-quote { font-size:15px; font-style:italic; font-weight:300; color:var(--white70); line-height:1.75; margin-top:28px; padding:20px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); opacity:0; animation:fadeUp .8s ease forwards .8s; }
+
+    /* HERO PHOTO */
+    .hero-photo-col { display:flex; justify-content:center; opacity:0; animation:fadeIn 1s ease forwards .5s; }
+    .hero-photo-frame { position:relative; width:380px; height:460px; }
+    .hero-photo-frame::before { content:''; position:absolute; inset:-5px; border-radius:28px; background:conic-gradient(#FF9933 0deg 120deg,#ffffff 120deg 240deg,#138808 240deg 360deg); animation:spinRing 14s linear infinite; z-index:0; }
+    @keyframes spinRing { to{transform:rotate(360deg)} }
+    .hero-photo-frame::after { content:''; position:absolute; inset:-1px; border-radius:26px; background:var(--bg-dark); z-index:1; }
+    .hero-photo-frame img { position:relative; z-index:2; width:100%; height:100%; border-radius:24px; object-fit:cover; object-position:center top; display:block; }
+    .jersey-tag { position:absolute; bottom:-16px; right:-16px; z-index:5; width:72px; height:72px; background:var(--orange); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(255,107,0,.5); }
+    .jersey-tag strong { font-size:28px; font-weight:900; line-height:1; color:#fff; }
+    .jersey-tag small { font-size:9px; font-weight:600; letter-spacing:1px; color:rgba(255,255,255,.8); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0;transform:scale(.95)} to{opacity:1;transform:scale(1)} }
+
+    .scroll-cue { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--white40); font-size:10px; letter-spacing:4px; text-transform:uppercase; animation:scrollBounce 2s ease-in-out infinite; z-index:3; }
+    .scroll-cue::after { content:''; width:1px; height:40px; background:linear-gradient(to bottom,var(--orange),transparent); }
+    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* NAV */
+    nav { position:sticky; top:0; z-index:100; background:rgba(0,21,64,.95); backdrop-filter:blur(16px); border-bottom:2px solid var(--orange); display:flex; justify-content:center; flex-wrap:wrap; }
+    nav a { font-family:'Poppins',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--white40); text-decoration:none; padding:16px 22px; transition:color var(--T),background var(--T); border-bottom:2px solid transparent; margin-bottom:-2px; }
+    nav a:hover { color:var(--orange); background:rgba(255,107,0,.07); border-bottom-color:var(--orange); }
+
+    /* SECTIONS */
+    .section { padding:100px 40px; background:var(--bg); }
+    .section.alt { background:var(--bg-dark); }
+    .section-inner { max-width:1100px; margin:0 auto; }
+    .section-eyebrow { font-size:11px; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:var(--orange); margin-bottom:12px; }
+    .section-title { font-size:clamp(32px,4.5vw,52px); font-weight:800; line-height:1.1; color:var(--white); margin-bottom:48px; }
+
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .65s ease,transform .65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .delay-1{transition-delay:.08s} .delay-2{transition-delay:.16s} .delay-3{transition-delay:.24s}
+    .delay-4{transition-delay:.32s} .delay-5{transition-delay:.40s} .delay-6{transition-delay:.48s}
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:70px; align-items:start; }
+    .about-text p { font-size:16px; font-weight:400; line-height:1.9; color:var(--white70); margin-bottom:18px; }
+    .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .stat-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:24px 18px; text-align:center; cursor:default; transition:transform var(--T),border-color var(--T),box-shadow var(--T); }
+    .stat-card:hover { transform:translateY(-6px); border-color:var(--orange); box-shadow:0 16px 40px rgba(255,107,0,.18); }
+    .stat-num { font-size:38px; font-weight:800; color:var(--orange); line-height:1; }
+    .stat-unit { font-size:11px; font-weight:600; letter-spacing:2px; color:var(--gold); display:block; margin-top:4px; }
+    .stat-lbl { font-size:12px; color:var(--white40); margin-top:6px; }
+
+    /* TIMELINE */
+    .timeline { position:relative; padding-left:36px; }
+    .timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,var(--orange),var(--gold),transparent); }
+    .tl-item { position:relative; padding:0 0 44px 28px; }
+    .tl-dot { position:absolute; left:-7px; top:5px; width:16px; height:16px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 4px rgba(255,107,0,.2); transition:transform .3s,box-shadow .3s; }
+    .tl-item:hover .tl-dot { transform:scale(1.4); box-shadow:0 0 0 8px rgba(255,107,0,.12); }
+    .tl-year { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--orange); margin-bottom:6px; }
+    .tl-heading { font-size:20px; font-weight:700; color:var(--white); margin-bottom:8px; }
+    .tl-body { font-size:14px; font-weight:400; line-height:1.8; color:var(--white70); max-width:620px; }
+
+    /* ACHIEVEMENTS */
+    .achieve-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .achieve-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:30px 24px; position:relative; overflow:hidden; transition:transform var(--T),box-shadow var(--T),border-color var(--T); }
+    .achieve-card::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--orange),var(--gold)); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
+    .achieve-card:hover::after { transform:scaleX(1); }
+    .achieve-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(255,107,0,.16); border-color:rgba(255,107,0,.5); }
+    .achieve-icon { font-size:34px; margin-bottom:16px; display:block; }
+    .achieve-title { font-size:17px; font-weight:700; color:var(--white); margin-bottom:10px; }
+    .achieve-desc { font-size:13px; font-weight:400; line-height:1.75; color:var(--white70); }
+
+    /* IPL */
+    .ipl-hero { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-bottom:60px; }
+    .ipl-photo { position:relative; border-radius:var(--radius); overflow:hidden; height:380px; background:var(--bg-card); border:1px solid var(--border); }
+    .ipl-photo img { width:100%; height:100%; object-fit:cover; object-position:center top; transition:transform .6s ease; display:block; }
+    .ipl-photo:hover img { transform:scale(1.05); }
+    .ipl-text { display:flex; flex-direction:column; gap:16px; }
+    .ipl-text p { font-size:15px; font-weight:400; line-height:1.85; color:var(--white70); }
+    .ipl-yellow { display:inline-block; background:linear-gradient(135deg,#FFD700,#FFA500); color:#000; font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:6px 16px; border-radius:100px; margin-bottom:8px; }
+    .ipl-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .ipl-stat { background:var(--bg-card); border:1px solid rgba(255,215,0,.2); border-radius:14px; padding:20px 14px; text-align:center; transition:transform var(--T),border-color var(--T); }
+    .ipl-stat:hover { transform:translateY(-5px); border-color:var(--gold); }
+    .ipl-stat-num { font-size:32px; font-weight:800; color:var(--gold); line-height:1; }
+    .ipl-stat-lbl { font-size:11px; color:var(--white40); margin-top:6px; font-weight:500; }
+
+    /* ══ GALLERY — rich image cards ══ */
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+
+    .gcard {
+      border-radius:var(--radius);
+      overflow:hidden;
+      position:relative;
+      height:300px;
+      border:1px solid var(--border);
+      cursor:pointer;
+      transition:transform var(--T), box-shadow var(--T);
+    }
+    .gcard:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.5); }
+
+    /* the actual background image */
+    .gcard-img {
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center top;
+      transition:transform .6s ease;
+    }
+    .gcard:hover .gcard-img { transform:scale(1.08); }
+
+    /* dark overlay always present, stronger on hover */
+    .gcard-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(0,10,40,.95) 0%, rgba(0,10,40,.4) 50%, transparent 100%);
+    }
+
+    /* content at bottom */
+    .gcard-body {
+      position:absolute; bottom:0; left:0; right:0;
+      padding:20px;
+      z-index:2;
+    }
+    .gcard-tag {
+      display:inline-block;
+      background:var(--orange);
+      color:#fff;
+      font-size:10px; font-weight:700;
+      letter-spacing:2px; text-transform:uppercase;
+      padding:3px 10px; border-radius:100px;
+      margin-bottom:8px;
+    }
+    .gcard-title { font-size:16px; font-weight:700; color:var(--white); line-height:1.3; }
+    .gcard-sub { font-size:12px; color:var(--white70); margin-top:4px; }
+
+    /* QUOTES */
+    .quotes-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .quote-card { background:var(--bg-card); border-left:4px solid var(--orange); border-radius:0 var(--radius) var(--radius) 0; padding:30px 28px 28px 32px; position:relative; transition:background var(--T),transform var(--T); }
+    .quote-card:hover { background:rgba(255,107,0,.08); transform:translateX(4px); }
+    .quote-mark { font-size:64px; font-weight:900; color:rgba(255,107,0,.15); line-height:1; position:absolute; top:6px; left:12px; font-family:Georgia,serif; }
+    .quote-text { font-size:15px; font-style:italic; font-weight:400; line-height:1.8; color:var(--white70); margin-bottom:16px; }
+    .quote-attr { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--orange); }
+
+    /* LEGACY */
+    .legacy-center { text-align:center; }
+    .legacy-body { font-size:17px; font-weight:400; line-height:1.9; color:var(--white70); max-width:720px; margin:0 auto 24px; text-align:center; }
+    .legacy-pull { font-size:clamp(22px,3vw,34px); font-weight:800; color:var(--orange); text-align:center; margin:44px auto; max-width:700px; padding:32px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-dark); line-height:1.4; }
+
+    /* FOOTER */
+    footer { background:var(--bg-dark); border-top:2px solid rgba(255,107,0,.3); text-align:center; padding:48px 20px; }
+    .footer-name { font-size:26px; font-weight:800; color:var(--orange); margin-bottom:8px; }
+    .footer-sub { font-size:12px; font-weight:500; letter-spacing:4px; text-transform:uppercase; color:var(--white40); }
+    .footer-flag { font-size:36px; display:block; margin-top:18px; animation:flagWave 3s ease-in-out infinite; }
+    @keyframes flagWave { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+
+    @media(max-width:900px){
+      .hero-inner{grid-template-columns:1fr;padding:100px 24px 60px;}
+      .hero-photo-col{order:-1;}
+      .hero-photo-frame{width:280px;height:340px;}
+      .about-grid{grid-template-columns:1fr;gap:40px;}
+      .achieve-grid{grid-template-columns:1fr 1fr;}
+      .ipl-hero{grid-template-columns:1fr;}
+      .ipl-stats{grid-template-columns:repeat(2,1fr);}
+      .gallery{grid-template-columns:1fr 1fr;}
+      .quotes-grid{grid-template-columns:1fr;}
+    }
+    @media(max-width:600px){
+      .section{padding:70px 20px;}
+      .achieve-grid{grid-template-columns:1fr;}
+      .gallery{grid-template-columns:1fr;}
+      nav a{font-size:10px;padding:12px 10px;letter-spacing:1.5px;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-badge">🇮🇳 &nbsp; India No. 7 &nbsp; 🏏</span>
+      <h1 class="hero-name">Mahendra<br>Singh<br><span>Dhoni</span></h1>
+      <p class="hero-tagline">Captain Cool &nbsp;·&nbsp; Ranchi's Finest &nbsp;·&nbsp; Legend</p>
+      <blockquote class="hero-quote">"I don't think about what the world sees. I think about what I need to do to make sure we win."</blockquote>
+    </div>
+    <div class="hero-photo-col">
+      <div class="hero-photo-frame">
+        <img
+          src="images/dhoni_hero.png"
+          alt="MS Dhoni"
+        />
+        <div class="jersey-tag"><strong>7</strong><small>INDIA</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#journey">Journey</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#ipl">IPL</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#legacy">Legacy</a>
+</nav>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-eyebrow reveal">Who He Is</p>
+        <h2 class="section-title reveal">The Man Who<br>Never Panicked</h2>
+        <p class="reveal delay-1">Mahendra Singh Dhoni was born on July 7, 1981, in Ranchi, Jharkhand — a city that had never produced an international cricketer. The son of a pump operator, Dhoni grew up playing football before his coach spotted something extraordinary and redirected him to cricket.</p>
+        <p class="reveal delay-2">A ticket collector at Kharagpur railway station before cricket fame found him, Dhoni's rise is the kind of story that defies scripting. His debut ODI in 2004 ended in a run-out for zero — yet within a year he was smashing records across the world.</p>
+        <p class="reveal delay-3">Behind the stumps he was lightning. In the middle order he was ice. As captain he was a chess grandmaster — calm, calculating, and almost always right. They called him Captain Cool not because he never felt pressure, but because he never let pressure win.</p>
+      </div>
+      <div>
+        <div class="stats-grid">
+          <div class="stat-card reveal delay-1"><div class="stat-num" data-target="10773">0</div><span class="stat-unit">ODI Runs</span><p class="stat-lbl">International Career</p></div>
+          <div class="stat-card reveal delay-2"><div class="stat-num" data-target="350">0</div><span class="stat-unit">Stumpings</span><p class="stat-lbl">All Formats</p></div>
+          <div class="stat-card reveal delay-3"><div class="stat-num" data-target="829">0</div><span class="stat-unit">Dismissals</span><p class="stat-lbl">WK Record</p></div>
+          <div class="stat-card reveal delay-4"><div class="stat-num" data-target="110">0</div><span class="stat-unit">ODI Wins</span><p class="stat-lbl">As Captain</p></div>
+          <div class="stat-card reveal delay-5"><div class="stat-num" data-target="183">0</div><span class="stat-unit">High Score</span><p class="stat-lbl">vs Sri Lanka, 2005</p></div>
+          <div class="stat-card reveal delay-6"><div class="stat-num" data-target="16">0</div><span class="stat-unit">Years</span><p class="stat-lbl">International Career</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ JOURNEY ══ -->
+<section id="journey" class="section alt">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">His Story</p>
+    <h2 class="section-title reveal">A Journey Like<br>No Other</h2>
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="tl-dot"></div><p class="tl-year">1981</p><h3 class="tl-heading">Born in Ranchi, Jharkhand</h3><p class="tl-body">Born July 7, 1981 to Pan Singh and Devaki Devi. A small-town boy with a dream bigger than any stadium.</p></div>
+      <div class="tl-item reveal delay-1"><div class="tl-dot"></div><p class="tl-year">2004</p><h3 class="tl-heading">International Debut</h3><p class="tl-body">ODI debut vs Bangladesh, December 23, 2004. Run out for zero — yet within months, he was dominating attacks worldwide.</p></div>
+      <div class="tl-item reveal delay-2"><div class="tl-dot"></div><p class="tl-year">2005</p><h3 class="tl-heading">183* — The World Takes Notice</h3><p class="tl-body">Smashed 183* against Sri Lanka — highest score by an Indian wicketkeeper at the time. The helicopter shot was born. Cricket was never the same.</p></div>
+      <div class="tl-item reveal delay-3"><div class="tl-dot"></div><p class="tl-year">2007</p><h3 class="tl-heading">Inaugural T20 World Cup — India Win</h3><p class="tl-body">Led India to victory in the first-ever T20 World Cup, defeating Pakistan. Bowling Joginder Sharma in the final over was pure, fearless genius.</p></div>
+      <div class="tl-item reveal delay-4"><div class="tl-dot"></div><p class="tl-year">2011</p><h3 class="tl-heading">ODI World Cup — 28 Years of Waiting Ended</h3><p class="tl-body">Hit the winning six at Wankhede on April 2, 2011. Coming in at No.5, scoring 91* unbeaten. That image of him raising his bat is permanently etched in every Indian heart.</p></div>
+      <div class="tl-item reveal delay-5"><div class="tl-dot"></div><p class="tl-year">2013</p><h3 class="tl-heading">Champions Trophy — The Triple Crown Complete</h3><p class="tl-body">Won the ICC Champions Trophy, becoming the only captain in history to hold all three major ICC white-ball titles simultaneously.</p></div>
+      <div class="tl-item reveal delay-6"><div class="tl-dot"></div><p class="tl-year">2020</p><h3 class="tl-heading">International Retirement — On His Own Terms</h3><p class="tl-body">On August 15 — India's Independence Day — Dhoni announced retirement via a simple Instagram video. No press conference. No fanfare. Pure Dhoni.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACHIEVEMENTS ══ -->
+<section id="achievements" class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Honours & Trophies</p>
+    <h2 class="section-title reveal">A Cabinet Full of Gold</h2>
+    <div class="achieve-grid">
+      <div class="achieve-card reveal"><span class="achieve-icon">🏆</span><h3 class="achieve-title">ICC T20 World Cup 2007</h3><p class="achieve-desc">Led India to inaugural ICC World Twenty20 victory in South Africa, defeating Pakistan in a nail-biting final.</p></div>
+      <div class="achieve-card reveal delay-1"><span class="achieve-icon">🌍</span><h3 class="achieve-title">ICC ODI World Cup 2011</h3><p class="achieve-desc">The iconic six at Wankhede. India's first World Cup in 28 years. Dhoni's 91* is considered the greatest captain's knock in World Cup history.</p></div>
+      <div class="achieve-card reveal delay-2"><span class="achieve-icon">🥇</span><h3 class="achieve-title">ICC Champions Trophy 2013</h3><p class="achieve-desc">Completed the Triple Crown — the only captain ever to win all three major ICC white-ball tournaments.</p></div>
+      <div class="achieve-card reveal delay-3"><span class="achieve-icon">🏏</span><h3 class="achieve-title">ICC Test Rankings #1</h3><p class="achieve-desc">Led India to the No. 1 ICC Test ranking for the first time in December 2009.</p></div>
+      <div class="achieve-card reveal delay-4"><span class="achieve-icon">⭐</span><h3 class="achieve-title">Padma Bhushan 2018</h3><p class="achieve-desc">Awarded India's third highest civilian honour. Also received Padma Shri (2009) and Rajiv Gandhi Khel Ratna (2007).</p></div>
+      <div class="achieve-card reveal delay-5"><span class="achieve-icon">🎖️</span><h3 class="achieve-title">Honorary Lt. Colonel</h3><p class="achieve-desc">Appointed Honorary Lieutenant Colonel in the Indian Territorial Army in 2011. Completed paratroopers training.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IPL ══ -->
+<section id="ipl" class="section alt">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Indian Premier League</p>
+    <h2 class="section-title reveal">Thala of Chennai —<br>IPL's Greatest Captain</h2>
+    <div class="ipl-hero">
+      <div class="ipl-photo reveal">
+        <img
+          src="images/dhoni_cskw.png"
+          alt="MS Dhoni CSK"
+        />
+      </div>
+      <div class="ipl-text reveal delay-1">
+        <span class="ipl-yellow">Chennai Super Kings</span>
+        <p>If international cricket gave Dhoni global iconic status, the IPL gave him immortality. As captain of Chennai Super Kings since 2008, Dhoni built the most consistently successful franchise in IPL history.</p>
+        <p>Even after CSK's two-year suspension (2016–17), Dhoni returned and won the title in 2018 — proving that age and adversity were simply obstacles he chose to ignore.</p>
+        <p>At an age when most cricketers have long retired, Dhoni's finishing skills, wicketkeeping reflexes and reading of the game remained world-class. Fans refused to let him walk away — and he refused to disappoint them.</p>
+      </div>
+    </div>
+    <div class="ipl-stats">
+      <div class="ipl-stat reveal"><div class="ipl-stat-num" data-target="5">0</div><p class="ipl-stat-lbl">IPL Titles as Captain</p></div>
+      <div class="ipl-stat reveal delay-1"><div class="ipl-stat-num" data-target="5243">0</div><p class="ipl-stat-lbl">IPL Runs (Career)</p></div>
+      <div class="ipl-stat reveal delay-2"><div class="ipl-stat-num" data-target="264">0</div><p class="ipl-stat-lbl">IPL Matches Played</p></div>
+      <div class="ipl-stat reveal delay-3"><div class="ipl-stat-num" data-target="84">0</div><p class="ipl-stat-lbl">Highest IPL Score</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery" class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Through the Lens</p>
+    <h2 class="section-title reveal">Moments That Define<br>a Legend</h2>
+    <div class="gallery">
+
+      <!-- Card 1 -->
+      <div class="gcard reveal" id="gc1">
+        <div class="gcard-img" id="gi1"></div>
+        <div class="gcard-overlay"></div>
+        <div class="gcard-body">
+          <span class="gcard-tag">2007</span>
+          <div class="gcard-title">T20 World Cup Champion</div>
+          <div class="gcard-sub">Johannesburg, South Africa</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="gcard reveal delay-1" id="gc2">
+        <div class="gcard-img" id="gi2"></div>
+        <div class="gcard-overlay"></div>
+        <div class="gcard-body">
+          <span class="gcard-tag">2011</span>
+          <div class="gcard-title">The Winning Six — World Cup Final</div>
+          <div class="gcard-sub">Wankhede Stadium, Mumbai</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="gcard reveal delay-2" id="gc3">
+        <div class="gcard-img" id="gi3"></div>
+        <div class="gcard-overlay"></div>
+        <div class="gcard-body">
+          <span class="gcard-tag">IPL</span>
+          <div class="gcard-title">Thala — CSK Forever</div>
+          <div class="gcard-sub">Chennai Super Kings, IPL</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUOTES ══ -->
+<section id="quotes" class="section alt">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">In His Words</p>
+    <h2 class="section-title reveal">Wisdom of Captain Cool</h2>
+    <div class="quotes-grid">
+      <div class="quote-card reveal"><span class="quote-mark">"</span><p class="quote-text">Process is more important than result. When you lose the process you lose the outcome. When you enjoy the process, the outcome takes care of itself.</p><span class="quote-attr">— MS Dhoni</span></div>
+      <div class="quote-card reveal delay-1"><span class="quote-mark">"</span><p class="quote-text">I always ask myself — will this matter in five years? If not, it doesn't matter today. That is how I stay calm under any pressure.</p><span class="quote-attr">— MS Dhoni</span></div>
+      <div class="quote-card reveal delay-2"><span class="quote-mark">"</span><p class="quote-text">Winning and losing is part of the game. What is not part of the game is not giving everything you have on every single ball.</p><span class="quote-attr">— MS Dhoni</span></div>
+      <div class="quote-card reveal delay-3"><span class="quote-mark">"</span><p class="quote-text">If you keep working hard, talent will follow. If you stop working hard, talent will abandon you. Cricket taught me this every single day.</p><span class="quote-attr">— MS Dhoni</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LEGACY ══ -->
+<section id="legacy" class="section legacy-center">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">What He Left Behind</p>
+    <h2 class="section-title reveal">The Legacy of Number 7</h2>
+    <p class="legacy-body reveal">Mahendra Singh Dhoni didn't just win trophies — he changed what it meant to be an Indian cricketer. He showed that brilliance doesn't need a pedigree. It just needs grit, calm, and an unshakeable belief in one's own process.</p>
+    <p class="legacy-body reveal delay-1">In an era of flashy social media personas, Dhoni was stubbornly, beautifully private. His stumping speed, his calm under pressure, his ability to read the game three overs ahead — these are things wicketkeepers still try to imitate today.</p>
+    <div class="legacy-pull reveal delay-2">"Thala for a Reason.<br>Captain Cool Forever."</div>
+    <p class="legacy-body reveal delay-3">He retired the way he lived — quietly, on his own terms, with no fuss and no fanfare. A simple video on India's Independence Day. But the roar of a billion hearts has never quite settled since.</p>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-name">Mahendra Singh Dhoni</p>
+  <p class="footer-sub">July 7, 1981 &nbsp;·&nbsp; Ranchi, India &nbsp;·&nbsp; Forever No. 7</p>
+  <span class="footer-flag">🇮🇳</span>
+</footer>
+
+<script>
+  /* Progress bar */
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (scrollY / total * 100) + '%';
+  });
+
+  /* Reveal on scroll */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* Counter animation */
+  function countUp(el, target, dur = 1400) {
+    let start = null;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(ease * target).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const t = parseInt(e.target.dataset.target);
+        if (!isNaN(t)) countUp(e.target, t);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+  /* ── Gallery: try multiple CDN image sources, fallback to beautiful CSS card ── */
+  const galleryImages = [
+    {
+      el: 'gi1',
+      urls: ['images/dhoni_t20.png'],
+      fallback: { bg: 'linear-gradient(135deg, #001040 0%, #003090 50%, #FF6B00 150%)', emoji: '🏆', label: '2007 Champions' }
+    },
+    {
+      el: 'gi2',
+      urls: ['images/dhoni_wc2011.png'],
+      fallback: { bg: 'linear-gradient(135deg, #001040 0%, #002060 50%, #FFB800 150%)', emoji: '🎯', label: 'The Winning Six' }
+    },
+    {
+      el: 'gi3',
+      urls: ['images/dhoni_csk.png'],
+      fallback: { bg: 'linear-gradient(135deg, #1a0a00 0%, #4a2000 50%, #FFD700 150%)', emoji: '🦁', label: 'Thala — CSK' }
+    }
+  ];
+
+  function tryLoadImage(imgUrls, index, el, fallback) {
+    if (index >= imgUrls.length) {
+      // All URLs failed — show beautiful CSS fallback
+      el.style.background = fallback.bg;
+      el.innerHTML = `
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+          <div style="font-size:72px;">${fallback.emoji}</div>
+          <div style="font-size:18px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);">${fallback.label}</div>
+        </div>`;
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      el.style.backgroundImage = `url(${imgUrls[index]})`;
+    };
+    img.onerror = () => tryLoadImage(imgUrls, index + 1, el, fallback);
+    img.src = imgUrls[index];
+  }
+
+  // Init gallery
+  galleryImages.forEach(g => {
+    const el = document.getElementById(g.el);
+    if (el) tryLoadImage(g.urls, 0, el, g.fallback);
+  });
+</script>
+</body>
+</html>
